@@ -35,7 +35,18 @@ function criaLista(){
 
     for(let i =0 ; i <= (dadosLista.length -1); i++){
 
-        tabela += " <tr><td>" + dadosLista[i] + "</td><td> </td></tr>";
+        tabela += "<tr><td>" + dadosLista[i] + "</td><td> <button class='btn btn-success' onclick='editar(this.parentNode.parentNode.rowIndex)'>Editar</button> <button  class='btn btn-danger' onclick='excluir(this.parentNode.parentNode.rowIndex)'>Excluir</button>   </td></tr>";
 document.getElementById('tabela').innerHTML = tabela;
     }
+}
+function editar(i){
+    document.getElementById('nomeUser').value = dadosLista[(i - 1)];
+    dadosLista.splice(dadosLista[(i - 1 )], 1);
+}
+
+//funçao excluir
+
+function excluir(i){
+    dadosLista.splice((i - 1), 1);
+    document.getElementById('tabela').deleteRow(i);
 }
